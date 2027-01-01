@@ -116,3 +116,7 @@ Both source repositories are pinned Git submodules; exact revisions are in
 [`sources.lock.json`](sources.lock.json). `vendor/omarchy-pods` supplies the
 active daemon, while `vendor/librepods-upstream` is a reference copy. Their
 sources and license notices are retained unchanged.
+
+## Automated security checks
+
+CI scans the committed snapshot with checksum-verified, redacted Gitleaks (not Git history). It parses tracked Python and shell code, runs Ruff's four unsafe-execution checks and ShellCheck error-level diagnostics. CodeQL covers ordinary Python source files and blocks high-severity or error-level results; extended or extensionless scripts are covered by the explicit syntax and Ruff checks, not a complete source audit. Synthetic tests run without hardware. The driver source-hash manifest, localized patch metadata and no-autoinstall flag are checked; no driver or firmware is fetched, installed, compiled or loaded. The two pinned Git submodule commits and declared URLs are checked against the lock; submodules are neither checked out nor scanned. There is no resolved Python package dependency graph for this tool; OS and external source dependencies are outside advisory-audit coverage. No device, installer or live system operation is run.
